@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kadari Sai Chandu — Backend Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0a0e1a;
+    --bg2: #0f1528;
+    --bg3: #141b32;
+    --teal: #00e5c7;
+    --teal2: #00b89f;
+    --amber: #f4a800;
+    --text: #e2e8f0;
+    --muted: #7a8ba8;
+    --border: rgba(0,229,199,0.15);
+    --card: rgba(20,27,50,0.8);
+    --mono: 'Space Mono', monospace;
+    --sans: 'DM Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* GRID BACKGROUND */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,229,199,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,229,199,0.03) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.1rem 3rem;
+    background: rgba(10,14,26,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 1rem;
+    color: var(--teal);
+    letter-spacing: 0.05em;
+  }
+
+  .nav-links { display: flex; gap: 2.2rem; list-style: none; }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-family: var(--mono);
+    letter-spacing: 0.05em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--teal); }
+
+  /* SECTIONS */
+  section { position: relative; z-index: 1; }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 0 3rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .hero-inner { max-width: 700px; }
+
+  .hero-tag {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--teal);
+    background: rgba(0,229,199,0.08);
+    border: 1px solid rgba(0,229,199,0.25);
+    padding: 0.35rem 1rem;
+    border-radius: 2px;
+    letter-spacing: 0.12em;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .hero-name {
+    font-family: var(--mono);
+    font-size: clamp(2.8rem, 6vw, 4.5rem);
+    font-weight: 700;
+    line-height: 1.1;
+    color: #fff;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+
+  .hero-name span { color: var(--teal); }
+
+  .hero-title {
+    font-size: 1.15rem;
+    color: var(--muted);
+    margin: 1.2rem 0 2rem;
+    font-weight: 300;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+
+  .hero-desc {
+    color: #a0b0c8;
+    max-width: 560px;
+    line-height: 1.8;
+    margin-bottom: 2.5rem;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    animation: fadeUp 0.6s 0.4s ease both;
+  }
+
+  .btn {
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    padding: 0.75rem 1.8rem;
+    border-radius: 2px;
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    transition: all 0.2s;
+    cursor: pointer;
+    border: none;
+  }
+
+  .btn-primary {
+    background: var(--teal);
+    color: #0a0e1a;
+    font-weight: 700;
+  }
+  .btn-primary:hover { background: var(--teal2); transform: translateY(-2px); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--teal);
+    border: 1px solid rgba(0,229,199,0.4);
+  }
+  .btn-outline:hover {
+    background: rgba(0,229,199,0.07);
+    transform: translateY(-2px);
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 2.5rem;
+    margin-top: 3.5rem;
+    animation: fadeUp 0.6s 0.5s ease both;
+  }
+
+  .stat-num {
+    font-family: var(--mono);
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--teal);
+  }
+
+  .stat-label {
+    font-size: 0.78rem;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+  }
+
+  /* SECTION STYLES */
+  .section-wrap {
+    padding: 6rem 3rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--teal);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .section-title {
+    font-family: var(--mono);
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 0.5rem;
+  }
+
+  .section-line {
+    width: 60px;
+    height: 2px;
+    background: var(--teal);
+    margin-bottom: 3rem;
+  }
+
+  /* SKILLS */
+  #skills { background: var(--bg2); }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .skill-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1.5rem;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .skill-card:hover {
+    border-color: rgba(0,229,199,0.4);
+    transform: translateY(-4px);
+  }
+
+  .skill-card-icon {
+    width: 42px; height: 42px;
+    margin-bottom: 1rem;
+  }
+
+  .skill-card-title {
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    color: var(--teal);
+    margin-bottom: 0.75rem;
+    letter-spacing: 0.06em;
+  }
+
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+  .tag {
+    font-size: 0.72rem;
+    font-family: var(--mono);
+    padding: 0.25rem 0.6rem;
+    border-radius: 2px;
+    background: rgba(0,229,199,0.07);
+    color: #7ad4c8;
+    border: 1px solid rgba(0,229,199,0.15);
+  }
+
+  /* EXPERIENCE */
+  .exp-timeline { position: relative; }
+
+  .exp-timeline::before {
+    content: '';
+    position: absolute;
+    left: 16px;
+    top: 0; bottom: 0;
+    width: 1px;
+    background: var(--border);
+  }
+
+  .exp-item {
+    display: flex;
+    gap: 2rem;
+    margin-bottom: 2.5rem;
+    position: relative;
+  }
+
+  .exp-dot {
+    width: 33px; height: 33px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2px solid var(--teal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    z-index: 1;
+  }
+
+  .exp-dot svg { width: 14px; height: 14px; }
+
+  .exp-content {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1.5rem 1.8rem;
+    flex: 1;
+    transition: border-color 0.3s;
+  }
+  .exp-content:hover { border-color: rgba(0,229,199,0.35); }
+
+  .exp-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .exp-company {
+    font-family: var(--mono);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .exp-date {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--teal);
+    background: rgba(0,229,199,0.08);
+    padding: 0.25rem 0.75rem;
+    border-radius: 2px;
+    border: 1px solid rgba(0,229,199,0.2);
+  }
+
+  .exp-role {
+    font-size: 0.85rem;
+    color: var(--amber);
+    margin-bottom: 1rem;
+    font-style: italic;
+  }
+
+  .exp-list { list-style: none; }
+
+  .exp-list li {
+    font-size: 0.9rem;
+    color: #a0b0c8;
+    padding: 0.3rem 0;
+    padding-left: 1.1rem;
+    position: relative;
+    line-height: 1.65;
+  }
+  .exp-list li::before {
+    content: '▸';
+    color: var(--teal);
+    position: absolute;
+    left: 0;
+    font-size: 0.75rem;
+    top: 0.4rem;
+  }
+
+  /* PROJECTS */
+  #projects { background: var(--bg2); }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .project-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 0;
+    overflow: hidden;
+    transition: border-color 0.3s, transform 0.3s;
+    display: flex;
+    flex-direction: column;
+  }
+  .project-card:hover {
+    border-color: rgba(0,229,199,0.4);
+    transform: translateY(-5px);
+  }
+
+  .project-logo-wrap {
+    padding: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0,229,199,0.03);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .project-body { padding: 1.5rem; flex: 1; display: flex; flex-direction: column; }
+
+  .project-name {
+    font-family: var(--mono);
+    font-size: 1rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 0.6rem;
+  }
+
+  .project-desc {
+    font-size: 0.87rem;
+    color: #8ea0ba;
+    line-height: 1.7;
+    flex: 1;
+    margin-bottom: 1.2rem;
+  }
+
+  .project-techs { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+  /* EDUCATION */
+  .edu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .edu-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1.8rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+  .edu-card:hover { border-color: rgba(0,229,199,0.4); }
+
+  .edu-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--teal), transparent);
+  }
+
+  .edu-year {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--teal);
+    margin-bottom: 0.5rem;
+  }
+
+  .edu-degree {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 0.3rem;
+    line-height: 1.4;
+  }
+
+  .edu-school {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 1rem;
+  }
+
+  .edu-grade {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    color: var(--amber);
+    background: rgba(244,168,0,0.1);
+    padding: 0.3rem 0.8rem;
+    border-radius: 2px;
+    border: 1px solid rgba(244,168,0,0.2);
+  }
+
+  /* CONTACT */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  .contact-info { display: flex; flex-direction: column; gap: 1rem; }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1rem 1.2rem;
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.3s;
+  }
+  .contact-item:hover { border-color: rgba(0,229,199,0.4); }
+
+  .contact-icon {
+    width: 36px; height: 36px;
+    background: rgba(0,229,199,0.08);
+    border: 1px solid rgba(0,229,199,0.2);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .contact-icon svg { width: 18px; height: 18px; stroke: var(--teal); }
+
+  .contact-text-label {
+    font-size: 0.72rem;
+    color: var(--muted);
+    font-family: var(--mono);
+    letter-spacing: 0.08em;
+    margin-bottom: 0.1rem;
+  }
+
+  .contact-text-val {
+    font-size: 0.9rem;
+    color: var(--text);
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 2.5rem;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    position: relative;
+    z-index: 1;
+  }
+
+  footer span { color: var(--teal); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Blinking cursor */
+  .cursor::after {
+    content: '_';
+    animation: blink 1s step-end infinite;
+    color: var(--teal);
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    #hero, .section-wrap { padding: 5rem 1.5rem 3rem; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .hero-stats { gap: 1.5rem; }
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--teal2); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">&lt;KSC /&gt;</div>
+  <ul class="nav-links">
+    <li><a href="#about">about</a></li>
+    <li><a href="#skills">skills</a></li>
+    <li><a href="#experience">experience</a></li>
+    <li><a href="#projects">projects</a></li>
+    <li><a href="#education">education</a></li>
+    <li><a href="#contact">contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">// BACKEND DEVELOPER</div>
+    <h1 class="hero-name">
+      Kadari<br><span>Sai Chandu</span><span class="cursor"></span>
+    </h1>
+    <p class="hero-title">Python · FastAPI · ML Integration · REST APIs · Docker</p>
+    <p class="hero-desc">
+      Building secure, scalable backend systems — from Hospital Management platforms to AI-powered eKYC verification and brain blood clot detection. I turn complex requirements into clean, efficient code.
+    </p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary">View Projects</a>
+      <a href="#contact" class="btn btn-outline">Contact Me</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">2+</div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div>
+        <div class="stat-num">5+</div>
+        <div class="stat-label">Projects Built</div>
+      </div>
+      <div>
+        <div class="stat-num">8.1</div>
+        <div class="stat-label">CGPA (BTech)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-wrap">
+    <p class="section-label">// 01</p>
+    <h2 class="section-title">Skills & Tech</h2>
+    <div class="section-line"></div>
+    <div class="skills-grid">
+
+      <div class="skill-card reveal">
+        <svg class="skill-card-icon" viewBox="0 0 42 42" fill="none">
+          <rect width="42" height="42" rx="4" fill="rgba(0,229,199,0.08)"/>
+          <text x="7" y="29" font-family="monospace" font-size="22" fill="#00e5c7">Py</text>
+        </svg>
+        <div class="skill-card-title">LANGUAGES</div>
+        <div class="skill-tags">
+          <span class="tag">Python</span>
+          <span class="tag">SQL</span>
+          <span class="tag">HTML</span>
+          <span class="tag">CSS</span>
+        </div>
+      </div>
+
+      <div class="skill-card reveal">
+        <svg class="skill-card-icon" viewBox="0 0 42 42" fill="none">
+          <rect width="42" height="42" rx="4" fill="rgba(0,229,199,0.08)"/>
+          <circle cx="21" cy="21" r="10" stroke="#00e5c7" stroke-width="2"/>
+          <path d="M21 11v20M11 21h20" stroke="#00e5c7" stroke-width="2"/>
+          <circle cx="21" cy="21" r="3" fill="#00e5c7"/>
+        </svg>
+        <div class="skill-card-title">FRAMEWORKS</div>
+        <div class="skill-tags">
+          <span class="tag">FastAPI</span>
+          <span class="tag">Django</span>
+          <span class="tag">REST APIs</span>
+          <span class="tag">JWT</span>
+        </div>
+      </div>
+
+      <div class="skill-card reveal">
+        <svg class="skill-card-icon" viewBox="0 0 42 42" fill="none">
+          <rect width="42" height="42" rx="4" fill="rgba(0,229,199,0.08)"/>
+          <ellipse cx="21" cy="14" rx="12" ry="5" stroke="#00e5c7" stroke-width="2"/>
+          <path d="M9 14v8c0 2.76 5.37 5 12 5s12-2.24 12-5v-8" stroke="#00e5c7" stroke-width="2"/>
+          <path d="M9 22v5c0 2.76 5.37 5 12 5s12-2.24 12-5v-5" stroke="#00e5c7" stroke-width="2"/>
+        </svg>
+        <div class="skill-card-title">DATABASES</div>
+        <div class="skill-tags">
+          <span class="tag">PostgreSQL</span>
+          <span class="tag">SQL</span>
+          <span class="tag">DBMS</span>
+          <span class="tag">DBeaver</span>
+        </div>
+      </div>
+
+      <div class="skill-card reveal">
+        <svg class="skill-card-icon" viewBox="0 0 42 42" fill="none">
+          <rect width="42" height="42" rx="4" fill="rgba(0,229,199,0.08)"/>
+          <circle cx="21" cy="21" r="8" stroke="#00e5c7" stroke-width="2"/>
+          <circle cx="12" cy="12" r="3" fill="#00e5c7" opacity="0.6"/>
+          <circle cx="30" cy="12" r="3" fill="#00e5c7" opacity="0.6"/>
+          <circle cx="21" cy="30" r="3" fill="#00e5c7" opacity="0.6"/>
+          <line x1="14" y1="14" x2="19" y2="19" stroke="#00e5c7" stroke-width="1.5"/>
+          <line x1="28" y1="14" x2="23" y2="19" stroke="#00e5c7" stroke-width="1.5"/>
+          <line x1="21" y1="29" x2="21" y2="24" stroke="#00e5c7" stroke-width="1.5"/>
+        </svg>
+        <div class="skill-card-title">AI / ML</div>
+        <div class="skill-tags">
+          <span class="tag">TensorFlow</span>
+          <span class="tag">U-Net</span>
+          <span class="tag">Deep Learning</span>
+          <span class="tag">KNN</span>
+        </div>
+      </div>
+
+      <div class="skill-card reveal">
+        <svg class="skill-card-icon" viewBox="0 0 42 42" fill="none">
+          <rect width="42" height="42" rx="4" fill="rgba(0,229,199,0.08)"/>
+          <rect x="10" y="16" width="22" height="14" rx="3" stroke="#00e5c7" stroke-width="2"/>
+          <path d="M16 16V13a5 5 0 0110 0v3" stroke="#00e5c7" stroke-width="2"/>
+          <circle cx="21" cy="22" r="2.5" fill="#00e5c7"/>
+        </svg>
+        <div class="skill-card-title">SECURITY</div>
+        <div class="skill-tags">
+          <span class="tag">JWT Auth</span>
+          <span class="tag">RBAC</span>
+          <span class="tag">API Security</span>
+          <span class="tag">eKYC</span>
+        </div>
+      </div>
+
+      <div class="skill-card reveal">
+        <svg class="skill-card-icon" viewBox="0 0 42 42" fill="none">
+          <rect width="42" height="42" rx="4" fill="rgba(0,229,199,0.08)"/>
+          <rect x="9" y="14" width="24" height="18" rx="2" stroke="#00e5c7" stroke-width="2"/>
+          <path d="M9 19h24" stroke="#00e5c7" stroke-width="1.5"/>
+          <circle cx="13" cy="16.5" r="1.5" fill="#00e5c7" opacity="0.5"/>
+          <circle cx="17" cy="16.5" r="1.5" fill="#00e5c7" opacity="0.5"/>
+          <circle cx="21" cy="16.5" r="1.5" fill="#00e5c7"/>
+        </svg>
+        <div class="skill-card-title">TOOLS</div>
+        <div class="skill-tags">
+          <span class="tag">Docker</span>
+          <span class="tag">VS Code</span>
+          <span class="tag">Postman</span>
+          <span class="tag">Eclipse</span>
+        </div>
+      </div>
+
+      <div class="skill-card reveal">
+        <svg class="skill-card-icon" viewBox="0 0 42 42" fill="none">
+          <rect width="42" height="42" rx="4" fill="rgba(0,229,199,0.08)"/>
+          <!-- Pipeline flow -->
+          <rect x="5" y="17" width="9" height="8" rx="2" stroke="#00e5c7" stroke-width="1.8"/>
+          <rect x="17" y="17" width="9" height="8" rx="2" stroke="#00e5c7" stroke-width="1.8"/>
+          <rect x="29" y="17" width="9" height="8" rx="2" fill="rgba(0,229,199,0.25)" stroke="#00e5c7" stroke-width="1.8"/>
+          <!-- Arrows -->
+          <path d="M14 21h3M26 21h3" stroke="#00e5c7" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M27 19.5l2 1.5-2 1.5" stroke="#00e5c7" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M15 19.5l2 1.5-2 1.5" stroke="#00e5c7" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Spark symbol -->
+          <path d="M22 9l-3 6h4l-3 6" stroke="#f4a800" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div class="skill-card-title">DATA ENGINEERING</div>
+        <div class="skill-tags">
+          <span class="tag">Apache Spark</span>
+          <span class="tag">ETL Pipeline</span>
+          <span class="tag">Data Analytics</span>
+          <span class="tag">SQL</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-wrap">
+    <p class="section-label">// 02</p>
+    <h2 class="section-title">Experience</h2>
+    <div class="section-line"></div>
+    <div class="exp-timeline">
+
+      <div class="exp-item reveal">
+        <div class="exp-dot">
+          <svg viewBox="0 0 14 14" fill="none" stroke="#00e5c7" stroke-width="2">
+            <circle cx="7" cy="7" r="5"/>
+            <circle cx="7" cy="7" r="2" fill="#00e5c7" stroke="none"/>
+          </svg>
+        </div>
+        <div class="exp-content">
+          <div class="exp-header">
+            <div class="exp-company">Debug D Info Solutions</div>
+            <div class="exp-date">07/2025 — 05/2026</div>
+          </div>
+          <div class="exp-role">Backend Developer</div>
+          <ul class="exp-list">
+            <li>Backend API development using Python and FastAPI for production systems</li>
+            <li>Debugged and resolved critical API issues — authentication, validation, and database operations</li>
+            <li>Tested REST endpoints using Postman; optimized error handling and performance</li>
+            <li>Collaborated with senior developers on real-time production issues</li>
+            <li>Working on eKYC project with integrated AI verification capabilities</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item reveal">
+        <div class="exp-dot">
+          <svg viewBox="0 0 14 14" fill="none" stroke="#00e5c7" stroke-width="2">
+            <circle cx="7" cy="7" r="5"/>
+            <circle cx="7" cy="7" r="2" fill="#00e5c7" stroke="none"/>
+          </svg>
+        </div>
+        <div class="exp-content">
+          <div class="exp-header">
+            <div class="exp-company">Chidrup Software Solutions</div>
+            <div class="exp-date">09/2024 — 06/2025</div>
+          </div>
+          <div class="exp-role">Backend Developer</div>
+          <ul class="exp-list">
+            <li>Developed and maintained scalable backend services using Django and FastAPI for an HMS</li>
+            <li>Implemented secure JWT authentication with role-based access control (RBAC)</li>
+            <li>Designed RESTful APIs for patient registration, login, and medical records management</li>
+            <li>Built an end-to-end brain CT scan clot detection pipeline using TensorFlow U-Net model</li>
+            <li>Developed 3D volumetric models from scan data using deep learning techniques</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item reveal">
+        <div class="exp-dot">
+          <svg viewBox="0 0 14 14" fill="none" stroke="#f4a800" stroke-width="2">
+            <circle cx="7" cy="7" r="5"/>
+            <circle cx="7" cy="7" r="2" fill="#f4a800" stroke="none"/>
+          </svg>
+        </div>
+        <div class="exp-content" style="border-color: rgba(244,168,0,0.2);">
+          <div class="exp-header">
+            <div class="exp-company">Praval Info Solutions</div>
+            <div class="exp-date" style="color: var(--amber); background: rgba(244,168,0,0.08); border-color: rgba(244,168,0,0.2);">Internship</div>
+          </div>
+          <div class="exp-role">Data Analytics Intern</div>
+          <ul class="exp-list">
+            <li>Gained hands-on exposure to data analytics workflows and large-scale data processing techniques</li>
+            <li>Worked with Apache Spark for distributed data processing and big data computations</li>
+            <li>Assisted in designing and implementing ETL (Extract, Transform, Load) pipelines for data ingestion and transformation</li>
+            <li>Performed data cleaning, aggregation, and analysis to derive actionable insights</li>
+            <li>Collaborated with the data team to understand pipeline architecture and optimize query performance</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-wrap">
+    <p class="section-label">// 03</p>
+    <h2 class="section-title">Projects</h2>
+    <div class="section-line"></div>
+    <div class="projects-grid">
+
+      <!-- Blood Clot Detection -->
+      <div class="project-card reveal">
+        <div class="project-logo-wrap">
+          <svg width="110" height="90" viewBox="0 0 110 90" fill="none">
+            <!-- Brain outline -->
+            <ellipse cx="55" cy="45" rx="38" ry="32" fill="rgba(0,229,199,0.06)" stroke="rgba(0,229,199,0.3)" stroke-width="1.5"/>
+            <path d="M25 38 C22 28, 30 18, 40 20 C42 14, 52 12, 55 18 C58 12, 68 14, 70 20 C80 18, 88 28, 85 38" stroke="#00e5c7" stroke-width="1.8" fill="none" opacity="0.7"/>
+            <path d="M25 50 C22 62, 32 72, 42 70 C46 76, 64 76, 68 70 C78 72, 88 62, 85 50" stroke="#00e5c7" stroke-width="1.8" fill="none" opacity="0.7"/>
+            <path d="M55 18 L55 72" stroke="rgba(0,229,199,0.3)" stroke-width="1" stroke-dasharray="3,3"/>
+            <!-- Clot highlight -->
+            <circle cx="67" cy="40" r="9" fill="rgba(244,100,100,0.18)" stroke="#f46464" stroke-width="1.5"/>
+            <circle cx="67" cy="40" r="4" fill="rgba(244,100,100,0.5)"/>
+            <!-- Scan lines -->
+            <line x1="17" y1="45" x2="93" y2="45" stroke="rgba(0,229,199,0.15)" stroke-width="1"/>
+            <line x1="17" y1="37" x2="93" y2="37" stroke="rgba(0,229,199,0.08)" stroke-width="1"/>
+            <line x1="17" y1="53" x2="93" y2="53" stroke="rgba(0,229,199,0.08)" stroke-width="1"/>
+            <!-- Corner markers -->
+            <rect x="17" y="13" width="8" height="8" fill="none" stroke="#00e5c7" stroke-width="1.5" opacity="0.5"/>
+            <rect x="85" y="13" width="8" height="8" fill="none" stroke="#00e5c7" stroke-width="1.5" opacity="0.5"/>
+            <rect x="17" y="69" width="8" height="8" fill="none" stroke="#00e5c7" stroke-width="1.5" opacity="0.5"/>
+            <rect x="85" y="69" width="8" height="8" fill="none" stroke="#00e5c7" stroke-width="1.5" opacity="0.5"/>
+          </svg>
+        </div>
+        <div class="project-body">
+          <div class="project-name">Blood Clot Detection — AI</div>
+          <p class="project-desc">AI-powered system to detect blood clots in brain CT/MRI images using deep learning. U-Net model enables accurate segmentation for early diagnosis assistance.</p>
+          <div class="project-techs">
+            <span class="tag">TensorFlow</span>
+            <span class="tag">U-Net</span>
+            <span class="tag">FastAPI</span>
+            <span class="tag">Python</span>
+            <span class="tag">CT Imaging</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hospital Management System -->
+      <div class="project-card reveal">
+        <div class="project-logo-wrap">
+          <svg width="110" height="90" viewBox="0 0 110 90" fill="none">
+            <!-- Building -->
+            <rect x="25" y="20" width="60" height="58" rx="3" fill="rgba(0,229,199,0.06)" stroke="rgba(0,229,199,0.3)" stroke-width="1.5"/>
+            <!-- Cross symbol -->
+            <rect x="48" y="10" width="14" height="28" rx="3" fill="rgba(0,229,199,0.15)" stroke="#00e5c7" stroke-width="1.5"/>
+            <rect x="41" y="17" width="28" height="14" rx="3" fill="rgba(0,229,199,0.15)" stroke="#00e5c7" stroke-width="1.5"/>
+            <!-- Windows -->
+            <rect x="32" y="34" width="12" height="10" rx="1" fill="rgba(0,229,199,0.12)" stroke="rgba(0,229,199,0.4)" stroke-width="1"/>
+            <rect x="49" y="34" width="12" height="10" rx="1" fill="rgba(0,229,199,0.12)" stroke="rgba(0,229,199,0.4)" stroke-width="1"/>
+            <rect x="66" y="34" width="12" height="10" rx="1" fill="rgba(0,229,199,0.12)" stroke="rgba(0,229,199,0.4)" stroke-width="1"/>
+            <!-- Door -->
+            <rect x="46" y="60" width="18" height="18" rx="2" fill="rgba(0,229,199,0.1)" stroke="rgba(0,229,199,0.4)" stroke-width="1"/>
+            <!-- Data lines -->
+            <path d="M80 50 L90 50 L90 65 L80 65" stroke="rgba(0,229,199,0.4)" stroke-width="1" fill="none"/>
+            <line x1="83" y1="55" x2="90" y2="55" stroke="rgba(0,229,199,0.3)" stroke-width="1"/>
+            <line x1="83" y1="59" x2="88" y2="59" stroke="rgba(0,229,199,0.3)" stroke-width="1"/>
+          </svg>
+        </div>
+        <div class="project-body">
+          <div class="project-name">Hospital Management System</div>
+          <p class="project-desc">Full-stack HMS handling patients, doctors, appointments, medical records & billing. Secure role-based REST APIs for efficient healthcare operations.</p>
+          <div class="project-techs">
+            <span class="tag">FastAPI</span>
+            <span class="tag">Django</span>
+            <span class="tag">JWT</span>
+            <span class="tag">PostgreSQL</span>
+            <span class="tag">RBAC</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- QR Attendance -->
+      <div class="project-card reveal">
+        <div class="project-logo-wrap">
+          <svg width="110" height="90" viewBox="0 0 110 90" fill="none">
+            <!-- QR Code base -->
+            <rect x="25" y="15" width="60" height="60" rx="4" fill="rgba(0,229,199,0.06)" stroke="rgba(0,229,199,0.3)" stroke-width="1.5"/>
+            <!-- QR corners -->
+            <rect x="31" y="21" width="18" height="18" rx="2" fill="none" stroke="#00e5c7" stroke-width="2"/>
+            <rect x="34" y="24" width="12" height="12" rx="1" fill="rgba(0,229,199,0.3)"/>
+            <rect x="36" y="26" width="8" height="8" fill="#00e5c7" opacity="0.8"/>
+
+            <rect x="61" y="21" width="18" height="18" rx="2" fill="none" stroke="#00e5c7" stroke-width="2"/>
+            <rect x="64" y="24" width="12" height="12" rx="1" fill="rgba(0,229,199,0.3)"/>
+            <rect x="66" y="26" width="8" height="8" fill="#00e5c7" opacity="0.8"/>
+
+            <rect x="31" y="51" width="18" height="18" rx="2" fill="none" stroke="#00e5c7" stroke-width="2"/>
+            <rect x="34" y="54" width="12" height="12" rx="1" fill="rgba(0,229,199,0.3)"/>
+            <rect x="36" y="56" width="8" height="8" fill="#00e5c7" opacity="0.8"/>
+
+            <!-- QR dots pattern -->
+            <rect x="61" y="51" width="4" height="4" rx="1" fill="#00e5c7" opacity="0.6"/>
+            <rect x="67" y="51" width="4" height="4" rx="1" fill="#00e5c7" opacity="0.6"/>
+            <rect x="73" y="51" width="4" height="4" rx="1" fill="#00e5c7" opacity="0.6"/>
+            <rect x="61" y="57" width="4" height="4" rx="1" fill="#00e5c7" opacity="0.6"/>
+            <rect x="73" y="57" width="4" height="4" rx="1" fill="#00e5c7" opacity="0.6"/>
+            <rect x="67" y="63" width="4" height="4" rx="1" fill="#00e5c7" opacity="0.6"/>
+            <rect x="73" y="63" width="4" height="4" rx="1" fill="#00e5c7" opacity="0.6"/>
+
+            <!-- Checkmark overlay -->
+            <circle cx="85" cy="22" r="10" fill="#0a0e1a" stroke="#00e5c7" stroke-width="1.5"/>
+            <path d="M79 22 L83 26 L91 18" stroke="#00e5c7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="project-body">
+          <div class="project-name">QR Attendance App</div>
+          <p class="project-desc">QR-based attendance automation using FastAPI. Time-based QR validation prevents duplicate/proxy attendance. Records stored in PostgreSQL for reliability.</p>
+          <div class="project-techs">
+            <span class="tag">FastAPI</span>
+            <span class="tag">PostgreSQL</span>
+            <span class="tag">QR Validation</span>
+            <span class="tag">Python</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- eKYC -->
+      <div class="project-card reveal">
+        <div class="project-logo-wrap">
+          <svg width="110" height="90" viewBox="0 0 110 90" fill="none">
+            <!-- ID Card -->
+            <rect x="15" y="20" width="80" height="52" rx="5" fill="rgba(0,229,199,0.06)" stroke="rgba(0,229,199,0.3)" stroke-width="1.5"/>
+            <!-- Card strip top -->
+            <rect x="15" y="20" width="80" height="14" rx="5" fill="rgba(0,229,199,0.12)"/>
+            <rect x="15" y="28" width="80" height="6" fill="rgba(0,229,199,0.12)"/>
+            <!-- Photo area -->
+            <rect x="24" y="40" width="22" height="24" rx="3" fill="rgba(0,229,199,0.1)" stroke="rgba(0,229,199,0.3)" stroke-width="1"/>
+            <circle cx="35" cy="47" r="5" fill="rgba(0,229,199,0.3)"/>
+            <path d="M26 64 C26 58, 44 58, 44 64" fill="rgba(0,229,199,0.3)"/>
+            <!-- Info lines -->
+            <rect x="52" y="40" width="36" height="3" rx="1.5" fill="rgba(0,229,199,0.4)"/>
+            <rect x="52" y="48" width="28" height="3" rx="1.5" fill="rgba(0,229,199,0.2)"/>
+            <rect x="52" y="56" width="20" height="3" rx="1.5" fill="rgba(0,229,199,0.2)"/>
+            <!-- AI Scan overlay -->
+            <path d="M15 38 Q55 42 95 38" stroke="#00e5c7" stroke-width="1" opacity="0.6" stroke-dasharray="3,2"/>
+            <!-- AI badge -->
+            <rect x="72" y="58" width="20" height="12" rx="2" fill="rgba(0,229,199,0.15)" stroke="#00e5c7" stroke-width="1"/>
+            <text x="82" y="67" font-family="monospace" font-size="7" fill="#00e5c7" text-anchor="middle">AI✓</text>
+          </svg>
+        </div>
+        <div class="project-body">
+          <div class="project-name">eKYC Verification System</div>
+          <p class="project-desc">AI-integrated eKYC platform improving verification efficiency. Features document validation, secure data handling, and production-level authentication fixes.</p>
+          <div class="project-techs">
+            <span class="tag">FastAPI</span>
+            <span class="tag">AI/ML</span>
+            <span class="tag">Document AI</span>
+            <span class="tag">Python</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Engineering Branch Prediction -->
+      <div class="project-card reveal">
+        <div class="project-logo-wrap">
+          <svg width="110" height="90" viewBox="0 0 110 90" fill="none">
+            <!-- Graduation cap -->
+            <polygon points="55,10 90,28 55,46 20,28" fill="rgba(0,229,199,0.12)" stroke="#00e5c7" stroke-width="1.8" stroke-linejoin="round"/>
+            <rect x="52" y="46" width="6" height="18" fill="rgba(0,229,199,0.3)"/>
+            <ellipse cx="55" cy="64" rx="14" ry="6" fill="rgba(0,229,199,0.15)" stroke="rgba(0,229,199,0.4)" stroke-width="1.2"/>
+            <!-- Neural net nodes -->
+            <circle cx="18" cy="55" r="4" fill="rgba(0,229,199,0.3)" stroke="#00e5c7" stroke-width="1.2"/>
+            <circle cx="18" cy="70" r="4" fill="rgba(0,229,199,0.3)" stroke="#00e5c7" stroke-width="1.2"/>
+            <circle cx="34" cy="62" r="4" fill="rgba(0,229,199,0.5)" stroke="#00e5c7" stroke-width="1.2"/>
+            <line x1="22" y1="55" x2="30" y2="62" stroke="rgba(0,229,199,0.4)" stroke-width="1"/>
+            <line x1="22" y1="70" x2="30" y2="62" stroke="rgba(0,229,199,0.4)" stroke-width="1"/>
+            <!-- Output arrow -->
+            <circle cx="92" cy="62" r="4" fill="#00e5c7" opacity="0.8"/>
+            <line x1="38" y1="62" x2="88" y2="62" stroke="rgba(0,229,199,0.4)" stroke-width="1"/>
+            <!-- Rope -->
+            <line x1="90" y1="28" x2="90" y2="42" stroke="#00e5c7" stroke-width="1.5" opacity="0.5"/>
+            <circle cx="90" cy="44" r="3" fill="rgba(0,229,199,0.3)" stroke="#00e5c7" stroke-width="1"/>
+          </svg>
+        </div>
+        <div class="project-body">
+          <div class="project-name">Engineering Branch Predictor</div>
+          <p class="project-desc">ML-based prediction system for inter students to choose engineering branches by rank, interest & strengths. Uses KNN for branches and collaborative filtering for colleges.</p>
+          <div class="project-techs">
+            <span class="tag">KNN</span>
+            <span class="tag">Collab Filtering</span>
+            <span class="tag">FastAPI</span>
+            <span class="tag">Python</span>
+            <span class="tag">HTML/CSS</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-wrap">
+    <p class="section-label">// 04</p>
+    <h2 class="section-title">Education</h2>
+    <div class="section-line"></div>
+    <div class="edu-grid">
+
+      <div class="edu-card reveal">
+        <div class="edu-year">2020 — 2024</div>
+        <div class="edu-degree">B.Tech — Computer Science Engineering</div>
+        <div class="edu-school">CMR Technical Campus, Hyderabad</div>
+        <div class="edu-grade">⭐ 8.1 CGPA</div>
+      </div>
+
+      <div class="edu-card reveal">
+        <div class="edu-year">2018 — 2020</div>
+        <div class="edu-degree">Intermediate MPC</div>
+        <div class="edu-school">SR Junior College, Hyderabad</div>
+        <div class="edu-grade">⭐ 95%</div>
+      </div>
+
+      <div class="edu-card reveal">
+        <div class="edu-year">2017 — 2018</div>
+        <div class="edu-degree">Secondary School Certificate (SSC)</div>
+        <div class="edu-school">Montessori High School, Thirumalagiri</div>
+        <div class="edu-grade">⭐ 9.5 CGPA</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="background: var(--bg2);">
+  <div class="section-wrap">
+    <p class="section-label">// 05</p>
+    <h2 class="section-title">Get In Touch</h2>
+    <div class="section-line"></div>
+    <div class="contact-grid">
+      <div>
+        <p style="color: var(--muted); font-size: 1rem; line-height: 1.8; margin-bottom: 2rem;">
+          I'm actively looking for backend development opportunities. Whether it's a question, a project idea, or just a hello — my inbox is open.
+        </p>
+        <div class="contact-info">
+          <a href="mailto:kadarisaichandu@gmail.com" class="contact-item">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round">
+                <rect x="2" y="4" width="20" height="16" rx="3"/>
+                <path d="M2 7l10 7 10-7"/>
+              </svg>
+            </div>
+            <div>
+              <div class="contact-text-label">EMAIL</div>
+              <div class="contact-text-val">kadarisaichandu@gmail.com</div>
+            </div>
+          </a>
+          <a href="tel:+919346682515" class="contact-item">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round">
+                <path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6 19.8 19.8 0 01-3.1-8.7A2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1.2.4 2.4.8 3.5a2 2 0 01-.5 2.1l-1.3 1.3a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.5 12.9 12.9 0 003.5.8 2 2 0 011.8 2.1z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="contact-text-label">PHONE</div>
+              <div class="contact-text-val">+91 93466 82515</div>
+            </div>
+          </a>
+          <a href="https://linkedin.com/in/sai-chandu-kadari-463362252" target="_blank" class="contact-item">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round">
+                <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/>
+                <rect x="2" y="9" width="4" height="12"/>
+                <circle cx="4" cy="4" r="2"/>
+              </svg>
+            </div>
+            <div>
+              <div class="contact-text-label">LINKEDIN</div>
+              <div class="contact-text-val">sai-chandu-kadari</div>
+            </div>
+          </a>
+          <div class="contact-item">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round">
+                <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1118 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+            </div>
+            <div>
+              <div class="contact-text-label">LOCATION</div>
+              <div class="contact-text-val">Hyderabad, Telangana 500090</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex; align-items:center; justify-content:center;">
+        <svg width="260" height="260" viewBox="0 0 260 260" fill="none">
+          <circle cx="130" cy="130" r="100" stroke="rgba(0,229,199,0.08)" stroke-width="1"/>
+          <circle cx="130" cy="130" r="70" stroke="rgba(0,229,199,0.12)" stroke-width="1"/>
+          <circle cx="130" cy="130" r="40" stroke="rgba(0,229,199,0.2)" stroke-width="1"/>
+          <circle cx="130" cy="130" r="16" fill="rgba(0,229,199,0.1)" stroke="#00e5c7" stroke-width="2"/>
+          <text x="130" y="135" font-family="monospace" font-size="10" fill="#00e5c7" text-anchor="middle">KSC</text>
+          <!-- Orbit dots -->
+          <circle cx="130" cy="30" r="5" fill="#00e5c7" opacity="0.8"/>
+          <circle cx="230" cy="130" r="5" fill="#f4a800" opacity="0.6"/>
+          <circle cx="50" cy="180" r="5" fill="#00e5c7" opacity="0.5"/>
+          <circle cx="190" cy="60" r="4" fill="rgba(0,229,199,0.5)"/>
+          <circle cx="65" cy="75" r="3" fill="rgba(244,168,0,0.5)"/>
+          <!-- Lines -->
+          <line x1="130" y1="35" x2="130" y2="114" stroke="rgba(0,229,199,0.2)" stroke-width="1" stroke-dasharray="4,4"/>
+          <line x1="225" y1="130" x2="146" y2="130" stroke="rgba(0,229,199,0.2)" stroke-width="1" stroke-dasharray="4,4"/>
+          <line x1="54" y1="175" x2="104" y2="145" stroke="rgba(0,229,199,0.15)" stroke-width="1" stroke-dasharray="4,4"/>
+          <text x="130" y="22" font-family="monospace" font-size="8" fill="#00e5c7" text-anchor="middle" opacity="0.7">Python</text>
+          <text x="242" y="133" font-family="monospace" font-size="8" fill="#f4a800" opacity="0.7">FastAPI</text>
+          <text x="38" y="193" font-family="monospace" font-size="8" fill="#00e5c7" opacity="0.7">ML/AI</text>
+          <text x="193" y="56" font-family="monospace" font-size="7" fill="#00e5c7" opacity="0.6">Docker</text>
+          <text x="30" y="72" font-family="monospace" font-size="7" fill="#f4a800" opacity="0.6">SQL</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  Built with ❤️ &nbsp;|&nbsp; <span>Kadari Sai Chandu</span> &nbsp;·&nbsp; Backend Developer &nbsp;·&nbsp; Hyderabad
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => obs.observe(el));
+
+  // Smooth nav active state
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    const pos = window.scrollY + 100;
+    sections.forEach(sec => {
+      if (pos >= sec.offsetTop && pos < sec.offsetTop + sec.offsetHeight) {
+        navLinks.forEach(a => a.style.color = '');
+        const active = document.querySelector(`.nav-links a[href="#${sec.id}"]`);
+        if (active) active.style.color = '#00e5c7';
+      }
+    });
+  });
+</script>
+</body>
+</html>
